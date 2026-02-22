@@ -6,5 +6,4 @@ const Home: React.FC = () => {
         </div>
     );
 };
-export default Home;
-// Главная страница с приветствием
+export default Home;// Главная страница с приветствием

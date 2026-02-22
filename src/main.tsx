@@ -6,6 +6,7 @@ import Home from './Home';
 import About from './About';
 import Courses from './Courses';
 import CourseDetail from './CourseDetail';
+import CourseError from './CourseError';
 import NotFound from './NotFound';
 import { getCourseById } from './data';
 
@@ -32,11 +33,11 @@ const router = createBrowserRouter([
       {
         path: 'courses/:id',
         element: <CourseDetail />,
-        errorElement: <p style={{ color: 'red' }}>Course not found</p>,
+        errorElement: <CourseError />,
         loader: async ({ params }) => {
           const course = getCourseById(Number(params.id));
           if (!course) {
-            throw new Error('Course not found');
+            throw new Response('Course not found', { status: 404 });
           }
           return { course };
         },
